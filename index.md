@@ -167,18 +167,18 @@ accepts.
 ### Local parallel computing
 
 \
-`computing_resources`` ``<-`` ``crew``::`[`crew_controller_local`](https://wlandau.github.io/crew/reference/crew_controller_local.html)`(``workers ``=`` ``10``)`
+`computing_resources`` ``<-`` ``crew``::``crew_controller_local``(``workers ``=`` ``10``)`
 
 Pass this to `tt_initialise(computing_resources = ...)`.
 
 ### SLURM
 
 \
-`computing_resources`` ``<-`` ``crew.cluster``::`[`crew_controller_slurm`](https://wlandau.github.io/crew.cluster/reference/crew_controller_slurm.html)`(`\
+`computing_resources`` ``<-`` ``crew.cluster``::``crew_controller_slurm``(`\
 `  workers ``=`` ``100``,`\
 `  tasks_max ``=`` ``1``,`\
 `  seconds_idle ``=`` ``30``,`\
-`  options_cluster ``=`` ``crew.cluster``::`[`crew_options_slurm`](https://wlandau.github.io/crew.cluster/reference/crew_options_slurm.html)`(`\
+`  options_cluster ``=`` ``crew.cluster``::``crew_options_slurm``(`\
 `    partition ``=`` ``"standard"`\
 `  ``)`\
 `)`
@@ -235,10 +235,10 @@ is the job `remote_qsub.sh` accepts.
 [`library`](https://rdrr.io/r/base/library.html)`(`[`crew.cluster`](https://wlandau.github.io/crew.cluster/)`)`\
 [`library`](https://rdrr.io/r/base/library.html)`(`[`tidytargets`](https://stemangiola.github.io/tidytargets/)`)`\
 \
-`computing_resources`` ``<-`` `[`crew_controller_pbs`](https://wlandau.github.io/crew.cluster/reference/crew_controller_pbs.html)`(`\
+`computing_resources`` ``<-`` ``crew_controller_pbs``(`\
 `  host ``=`` ``"127.0.0.1"``,`\
 `  port ``=`` ``47200``,`\
-`  options_cluster ``=`` `[`crew_options_pbs`](https://wlandau.github.io/crew.cluster/reference/crew_options_pbs.html)`(`\
+`  options_cluster ``=`` ``crew_options_pbs``(`\
 `    command_submit ``=`` ``"./remote_qsub.sh"``,`\
 `    script_lines ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
 `      ``"#PBS -P YOUR_PROJECT"``,`\
@@ -269,11 +269,9 @@ is the job `remote_qsub.sh` accepts.
 ### Elastic SLURM (auto-scaling tiers)
 
 [`tt_controller_elastic_slurm()`](https://stemangiola.github.io/tidytargets/reference/tt_controller_elastic_slurm.md)
-wraps several
-[`crew.cluster::crew_controller_slurm()`](https://wlandau.github.io/crew.cluster/reference/crew_controller_slurm.html)
-resource tiers, sized from small to large, into a
-[`crew::crew_controller_group()`](https://wlandau.github.io/crew/reference/crew_controller_group.html).
-A tier automatically falls back to the next tier up once its workers
+wraps several `crew.cluster::crew_controller_slurm()` resource tiers,
+sized from small to large, into a `crew::crew_controller_group()`. A
+tier automatically falls back to the next tier up once its workers
 exhaust `crashes_max` (for example, once a job runs out of memory), so
 most jobs run on cheap, small workers while a few fall through to
 progressively larger ones. [crew](https://wlandau.github.io/crew/) and

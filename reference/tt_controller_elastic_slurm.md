@@ -1,14 +1,12 @@
 # Build an elastic SLURM crew controller group
 
 Wraps a common `{crew.cluster}` HPC pattern: several
-[`crew.cluster::crew_controller_slurm()`](https://wlandau.github.io/crew.cluster/reference/crew_controller_slurm.html)
-resource tiers, sized from small to large, each one falling back to the
-next tier up (via its `backup` argument) once its workers exhaust
-`crashes_max`. Returns a
-[`crew::crew_controller_group()`](https://wlandau.github.io/crew/reference/crew_controller_group.html),
-ready to pass to `tt_initialise(computing_resources = )`. tidytargets
-does not depend on `{crew}`/`{crew.cluster}`; install them yourself to
-use this wrapper.
+`crew.cluster::crew_controller_slurm()` resource tiers, sized from small
+to large, each one falling back to the next tier up (via its `backup`
+argument) once its workers exhaust `crashes_max`. Returns a
+`crew::crew_controller_group()`, ready to pass to
+`tt_initialise(computing_resources = )`. tidytargets does not depend on
+`{crew}`/`{crew.cluster}`; install them yourself to use this wrapper.
 
 ## Usage
 
@@ -65,20 +63,17 @@ tt_controller_elastic_slurm(
 - seconds_idle:
 
   Numeric seconds each worker idles before shutting down, passed to
-  every
-  [`crew_controller_slurm()`](https://wlandau.github.io/crew.cluster/reference/crew_controller_slurm.html).
-  Default: `30`.
+  every `crew_controller_slurm()`. Default: `30`.
 
 - ...:
 
   Additional arguments passed to every
-  [`crew.cluster::crew_options_slurm()`](https://wlandau.github.io/crew.cluster/reference/crew_options_slurm.html)
-  call (e.g. `partition`).
+  `crew.cluster::crew_options_slurm()` call (e.g. `partition`).
 
 ## Value
 
 A `crew_class_controller_group` object from
-[`crew::crew_controller_group()`](https://wlandau.github.io/crew/reference/crew_controller_group.html).
+`crew::crew_controller_group()`.
 
 ## Examples
 
